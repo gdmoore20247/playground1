@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Glenn Moore — Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #005cff;
+      --blue-mid: #3377ff;
+      --green: #2dc84d;
+      --green-light: #4ed966;
+      --cream: #f8f4ee;
+      --text: #2a2a2a;
+      --muted: #6b7280;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER / HERO ── */
+    header {
+      background: var(--blue);
+      color: var(--white);
+      padding: 80px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green), var(--green-light), var(--green));
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .photo-wrap {
+      flex-shrink: 0;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--green);
+      overflow: hidden;
+      background: var(--blue-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 6px rgba(45,200,77,0.15);
+    }
+
+    .photo-wrap svg {
+      width: 80px; height: 80px;
+      opacity: 0.4;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-text .title {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--green-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: var(--blue);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.875rem;
+      padding: 10px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .linkedin-btn:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+    }
+
+    .linkedin-btn svg {
+      width: 16px; height: 16px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      display: grid;
+      gap: 56px;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--green);
+      display: inline-block;
+    }
+
+    /* ── ABOUT ── */
+    .about-text {
+      margin-top: 20px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #3a3a3a;
+      max-width: 680px;
+    }
+
+    /* ── EXPERIENCE ── */
+    .experience-list {
+      margin-top: 20px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 20px;
+      padding: 24px;
+      background: var(--white);
+      border-radius: 8px;
+      border-left: 4px solid var(--green);
+      box-shadow: 0 2px 12px rgba(0,92,255,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .exp-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(0,92,255,0.1);
+    }
+
+    .exp-date {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding-top: 3px;
+    }
+
+    .exp-role {
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .exp-company {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .exp-desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background: var(--white);
+      color: var(--blue);
+      border: 1.5px solid rgba(0,92,255,0.12);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 100px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: var(--blue);
+      color: var(--green-light);
+      border-color: var(--blue);
+    }
+
+    /* ── CONTACT ── */
+    .contact-wrap {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 2px solid var(--blue);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .contact-btn:hover {
+      background: transparent;
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .contact-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero-inner { flex-direction: column; text-align: center; gap: 24px; }
+      .exp-item { grid-template-columns: 1fr; gap: 6px; }
+      main { padding: 40px 20px; }
+      header { padding: 60px 20px 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="hero-inner">
+      <div class="photo-wrap">
+        <!-- Replace this SVG with an <img src="your-photo.jpg"> tag -->
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="30" r="16" fill="white"/>
+          <ellipse cx="40" cy="68" rx="26" ry="18" fill="white"/>
+        </svg>
+      </div>
+      <div class="hero-text">
+        <h1>Glenn Moore</h1>
+        <p class="title">Business Development &amp; AI Strategy</p>
+        <a href="https://www.linkedin.com/in/yourprofile" target="_blank" class="linkedin-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.23 0z"/></svg>
+          Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p class="about-text">
+        I'm a business development and AI strategy professional at United Road, one of North America's leading auto hauling and logistics companies. I bridge the gap between operations, technology, and growth — leading AI adoption initiatives, managing carrier relationships, and driving strategic sales efforts. I'm passionate about using artificial intelligence to transform how logistics companies operate and compete.
+      </p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="experience-list">
+
+        <div class="exp-item">
+          <span class="exp-date">Current</span>
+          <div>
+            <p class="exp-role">Business Development &amp; AI Strategy</p>
+            <p class="exp-company">United Road</p>
+            <p class="exp-desc">Leading AI brainstorming initiatives with functional leaders, managing carrier relationships, and driving 4PL solution development. Spearheading AI adoption across operations, payment processing, and driver experience.</p>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <span class="exp-date">Ongoing</span>
+          <div>
+            <p class="exp-role">Adjunct Professor</p>
+            <p class="exp-company">Lawrence Technological University</p>
+            <p class="exp-desc">Teaching business and technology courses with an emphasis on AI tools, interactive learning, trivia, and guest speakers to bring real-world relevance to the classroom.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <span class="skill-tag">AI Strategy</span>
+        <span class="skill-tag">Business Development</span>
+        <span class="skill-tag">Logistics &amp; Auto Hauling</span>
+        <span class="skill-tag">4PL Solutions</span>
+        <span class="skill-tag">Carrier Relations</span>
+        <span class="skill-tag">Competitive Intelligence</span>
+        <span class="skill-tag">Sales Presentations</span>
+        <span class="skill-tag">Claude Code</span>
+        <span class="skill-tag">Vibe Coding</span>
+        <span class="skill-tag">Higher Education</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <div class="contact-wrap">
+        <a href="mailto:your@email.com" class="contact-btn">
+          ✉ Send a Message
+        </a>
+        <span class="contact-note">Or find me on LinkedIn above.</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Glenn Moore &nbsp;·&nbsp; Built with Claude Code
+  </footer>
+
+</body>
+</html>
